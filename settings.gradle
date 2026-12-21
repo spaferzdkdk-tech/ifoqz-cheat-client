@@ -1,15 +1,11 @@
 pluginManagement {
     repositories {
-        maven { url = 'https://maven.fabricmc.net/' }
+        maven {
+            url = 'https://maven.fabricmc.net/'
+        }
         gradlePluginPortal()
         mavenCentral()
     }
 }
-dependencyResolutionManagement {
-    repositories {
-        repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
-        mavenCentral()
-        maven { url = 'https://maven.fabricmc.net/' }
-    }
-}
+
 rootProject.name = 'anchor-pvp-client'
