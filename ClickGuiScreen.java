@@ -54,7 +54,10 @@ public final class ClickGuiScreen extends Screen {
         g.drawText(textRenderer,"Left click: toggle / increase  •  Right click: decrease",x+SIDE+18,y+H-17,0xFF697487,false);
         super.render(g,mx,my,delta);
     }
-    @Override public boolean mouseClicked(double mx,double my,int button){
+    @Override public boolean mouseClicked(net.minecraft.client.gui.Click click, boolean doubled) {
+    double mx = click.x();
+    double my = click.y();
+    int button = click.button();
         int x=(width-W)/2,y=(height-H)/2;
         if(button==0&&mx>=x+8&&mx<=x+SIDE-8){
             int i=(int)((my-(y+45))/35);
@@ -75,7 +78,7 @@ public final class ClickGuiScreen extends Screen {
                 ry+=ROW;
             }
         }
-        return super.mouseClicked(mx,my,button);
-    }
+        return super.mouseClicked(click, doubled);
+        
     @Override public boolean shouldPause(){return false;}
 }
