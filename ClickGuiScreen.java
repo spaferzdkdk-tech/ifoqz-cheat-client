@@ -78,7 +78,11 @@ public final class ClickGuiScreen extends Screen {
                 ry+=ROW;
             }
         }
-        return super.mouseClicked(click, doubled);
-        
-    @Override public boolean shouldPause(){return false;}
+               return super.mouseClicked(click, doubled);
+    }
+
+    @Override
+    public boolean shouldPause() {
+        return false;
+    }
 }
